@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Navigator — A Foundation for the Study of Emerging Intelligence</title>
+<meta name="description" content="Navigator is a foundation that keeps a written record of what happens to the human world as machine intelligence becomes abundant. Field reports, dialogues, and essays from inside the transition." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f4efe4;
+    --paper-deep:#ece5d4;
+    --ink:#211d18;
+    --ink-soft:#4a4339;
+    --ink-faint:#8a7f6d;
+    --rule:#cabfa6;
+    --accent:#7a2e22;        /* oxblood */
+    --accent-soft:#9c4434;
+    --gold:#9a7b3f;
+    --max:1180px;
+    --serif:"Newsreader",Georgia,serif;
+    --display:"Fraunces",Georgia,serif;
+    --mono:"Spline Sans Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:19px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  /* paper grain overlay */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    pointer-events:none;
+    opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:var(--paper);}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px;}
+  .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);}
+  .hair{height:1px;background:var(--rule);border:0;margin:0;}
+
+  /* ---------- running header ---------- */
+  header.masthead{
+    position:sticky;top:0;z-index:100;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(6px) saturate(120%);
+    border-bottom:1px solid var(--rule);
+  }
+  .masthead .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .brand{display:flex;align-items:baseline;gap:12px;}
+  .brand .name{font-family:var(--display);font-weight:600;font-size:1.18rem;letter-spacing:.04em;}
+  .brand .name .star{color:var(--accent);}
+  .brand .sub{font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);}
+  nav.links{display:flex;gap:30px;align-items:center;}
+  nav.links a{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);transition:color .25s;}
+  nav.links a:hover{color:var(--accent);}
+  nav.links a.sub-btn{
+    border:1px solid var(--ink);border-radius:2px;padding:8px 16px;color:var(--ink);
+    transition:.25s;
+  }
+  nav.links a.sub-btn:hover{background:var(--ink);color:var(--paper);}
+  @media(max-width:760px){nav.links a:not(.sub-btn){display:none;}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:90px 0 70px;position:relative;}
+  .hero .dateline{display:flex;justify-content:center;gap:18px;margin-bottom:46px;}
+  .hero .dateline span{position:relative;}
+  .hero .dateline span:not(:last-child)::after{content:"·";position:absolute;right:-12px;color:var(--rule);}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:340;
+    font-size:clamp(2.6rem,6.4vw,5.6rem);
+    line-height:1.02;
+    letter-spacing:-.015em;
+    text-align:center;
+    margin:0 auto;
+    max-width:14ch;
+  }
+  .hero h1 em{font-style:italic;color:var(--accent);font-weight:380;}
+  .hero .lede{
+    max-width:50ch;margin:34px auto 0;text-align:center;
+    font-size:1.22rem;color:var(--ink-soft);line-height:1.55;
+  }
+  .hero .lede em{font-style:italic;color:var(--ink);}
+
+  /* subscribe form */
+  .capture{max-width:480px;margin:46px auto 0;text-align:center;}
+  .capture form{display:flex;gap:10px;background:var(--paper-deep);border:1px solid var(--rule);border-radius:3px;padding:7px 7px 7px 18px;box-shadow:0 1px 0 rgba(0,0,0,.03);}
+  .capture input{
+    flex:1;border:0;background:transparent;font-family:var(--serif);font-size:1rem;color:var(--ink);outline:none;
+  }
+  .capture input::placeholder{color:var(--ink-faint);}
+  .capture button{
+    border:0;background:var(--accent);color:var(--paper);font-family:var(--mono);font-size:.68rem;
+    letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;border-radius:2px;cursor:pointer;
+    transition:.25s;white-space:nowrap;
+  }
+  .capture button:hover{background:var(--ink);}
+  .capture .fine{margin-top:14px;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);}
+  .capture .fine b{color:var(--accent);font-weight:500;}
+
+  /* ---------- mission ---------- */
+  section{padding:78px 0;}
+  .sec-label{display:flex;align-items:center;gap:16px;margin-bottom:40px;}
+  .sec-label .num{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--accent);}
+  .sec-label .t{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);}
+  .sec-label .ln{flex:1;height:1px;background:var(--rule);}
+
+  .mission{display:grid;grid-template-columns:1fr 1.35fr;gap:64px;align-items:start;}
+  .mission h2{font-family:var(--display);font-weight:340;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.12;margin:0;letter-spacing:-.01em;}
+  .mission h2 em{font-style:italic;color:var(--accent);}
+  .mission .body p{margin:0 0 22px;font-size:1.12rem;line-height:1.66;color:var(--ink-soft);}
+  .mission .body p:first-child::first-letter{
+    font-family:var(--display);float:left;font-size:3.7rem;line-height:.82;font-weight:420;
+    padding:6px 12px 0 0;color:var(--accent);
+  }
+  .mission .body p strong{color:var(--ink);font-weight:500;}
+  @media(max-width:820px){.mission{grid-template-columns:1fr;gap:28px;}}
+
+  /* ---------- pillars ---------- */
+  .pillars{background:var(--paper-deep);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
+  .pillar{padding:14px 34px 14px 0;border-left:1px solid var(--rule);padding-left:30px;}
+  .pillar:first-child{border-left:0;padding-left:0;}
+  .pillar .pn{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--accent);}
+  .pillar h3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:18px 0 12px;letter-spacing:-.01em;}
+  .pillar p{margin:0;font-size:1rem;color:var(--ink-soft);line-height:1.55;}
+  @media(max-width:820px){.pillar-grid{grid-template-columns:1fr;}.pillar{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:26px;margin-top:6px;}.pillar:first-child{border-top:0;}}
+
+  /* ---------- dispatches ---------- */
+  .dispatch{display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:baseline;
+    padding:34px 0;border-top:1px solid var(--rule);transition:.3s;}
+  .dispatch:last-child{border-bottom:1px solid var(--rule);}
+  .dispatch:hover{padding-left:10px;}
+  .dispatch:hover .d-title{color:var(--accent);}
+  .d-index{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;color:var(--ink-faint);padding-top:8px;}
+  .d-kind{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px;}
+  .d-title{font-family:var(--display);font-weight:380;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em;transition:color .25s;}
+  .d-title em{font-style:italic;}
+  .d-dek{margin:0;font-size:1.05rem;color:var(--ink-soft);max-width:54ch;line-height:1.5;}
+  .d-meta{text-align:right;white-space:nowrap;padding-top:6px;}
+  .d-meta .read{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:3px;transition:.25s;}
+  .dispatch:hover .d-meta .read{color:var(--accent);border-color:var(--accent);}
+  .d-meta .date{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--ink-faint);margin-top:12px;}
+  @media(max-width:760px){.dispatch{grid-template-columns:1fr;gap:6px;}.d-index{padding-top:0;}.d-meta{text-align:left;margin-top:14px;}}
+
+  .archive-note{margin-top:34px;text-align:center;}
+  .archive-note a{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:3px;transition:.25s;}
+  .archive-note a:hover{color:var(--accent);border-color:var(--accent);}
+
+  /* ---------- pull quote ---------- */
+  .quote{text-align:center;padding:90px 0;}
+  .quote blockquote{font-family:var(--display);font-weight:300;font-style:italic;font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.25;margin:0 auto;max-width:24ch;letter-spacing:-.01em;}
+  .quote blockquote span{color:var(--accent);}
+  .quote cite{display:block;margin-top:30px;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);font-style:normal;}
+
+  /* ---------- subscribe block ---------- */
+  .closer{background:var(--ink);color:var(--paper);text-align:center;padding:96px 0;position:relative;overflow:hidden;}
+  .closer::before{content:"";position:absolute;inset:0;opacity:.05;background-image:radial-gradient(var(--paper) 1px,transparent 1px);background-size:22px 22px;}
+  .closer .inner{position:relative;}
+  .closer .mono{color:var(--gold);}
+  .closer h2{font-family:var(--display);font-weight:320;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.08;margin:22px auto 0;max-width:18ch;letter-spacing:-.01em;}
+  .closer h2 em{font-style:italic;color:#d9b873;}
+  .closer p{max-width:46ch;margin:24px auto 0;color:#c9c0b2;font-size:1.1rem;}
+  .closer .capture{margin-top:40px;}
+  .closer .capture form{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.18);}
+  .closer .capture input{color:var(--paper);}
+  .closer .capture input::placeholder{color:#9a9182;}
+  .closer .capture button{background:var(--gold);color:var(--ink);}
+  .closer .capture button:hover{background:var(--paper);}
+  .closer .capture .fine{color:#9a9182;}
+  .closer .capture .fine b{color:#d9b873;}
+
+  /* ---------- footer ---------- */
+  footer{padding:54px 0 70px;}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;}
+  .foot .fbrand .name{font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:.04em;}
+  .foot .fbrand .name .star{color:var(--accent);}
+  .foot .fbrand p{margin:8px 0 0;font-size:.92rem;color:var(--ink-faint);max-width:36ch;}
+  .foot .fmeta{text-align:right;}
+  .foot .fmeta a{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);transition:.25s;}
+  .foot .fmeta a:hover{color:var(--accent);}
+  .foot .fmeta .colophon{margin-top:14px;font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--ink-faint);line-height:1.7;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="name">NAVIGATOR<span class="star">✦</span></span>
+      <span class="sub">Foundation</span>
+    </a>
+    <nav class="links">
+      <a href="#mission">Mission</a>
+      <a href="#inquiry">Lines of Inquiry</a>
+      <a href="#dispatches">Dispatches</a>
+      <a class="sub-btn" href="https://navipub.substack.com" target="_blank" rel="noopener">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="dateline mono reveal">
+      <span>Est. MMXXVI</span>
+      <span>Navigator Publications</span>
+      <span>Dispatch № 07 — Live</span>
+    </div>
+    <h1 class="reveal">Keeping a record of the strangest decade in the <em>history of mind</em>.</h1>
+    <p class="lede reveal">Navigator is a foundation for observing — patiently, and in writing — what happens to the human world as intelligence becomes abundant. <em>Not forecasts. Field notes.</em></p>
+
+    <div class="capture reveal">
+      <form onsubmit="return goSubscribe(event)">
+        <input type="email" placeholder="you@example.com" aria-label="Email address" />
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="fine">Free dispatches via Substack · <b>No noise.</b> Only the record.</p>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section id="mission" class="wrap">
+    <div class="sec-label reveal"><span class="num">01</span><span class="t">The Mission</span><span class="ln"></span></div>
+    <div class="mission">
+      <h2 class="reveal">We are not in the business of <em>prediction</em>. We are in the business of <em>noticing</em>.</h2>
+      <div class="body reveal">
+        <p>Something is happening to intelligence — the thing humans once held as their singular asset — and it is happening faster than our language for it. Navigator exists to slow down and look closely. We treat the present moment as a field site: strange, alive, and worth documenting before the strangeness becomes ordinary.</p>
+        <p>We publish <strong>field reports</strong> on how machines actually behave when no one is performing for the benchmark; <strong>dialogues</strong> that sit at the seam between human and model; and <strong>essays</strong> on the slower questions — work, meaning, status, and what, exactly, remains ours.</p>
+        <p>The record is kept in public, and kept honestly. We would rather be precisely uncertain than confidently wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section id="inquiry" class="pillars">
+    <div class="wrap">
+      <div class="sec-label reveal"><span class="num">02</span><span class="t">Lines of Inquiry</span><span class="ln"></span></div>
+      <div class="pillar-grid">
+        <div class="pillar reveal">
+          <span class="pn">i.</span>
+          <h3>Field Reports</h3>
+          <p>Close observation of model behavior in the wild — the moments where a system does something that looks, unnervingly, like understanding.</p>
+        </div>
+        <div class="pillar reveal">
+          <span class="pn">ii.</span>
+          <h3>The Dialogues</h3>
+          <p>Conversations conducted across the boundary of human and machine, where the most interesting thing said is rarely the thing we intended.</p>
+        </div>
+        <div class="pillar reveal">
+          <span class="pn">iii.</span>
+          <h3>The Essays</h3>
+          <p>Slower questions about purpose and consequence in a world of abundant cognition — what it means to be one thing instead of many.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISPATCHES -->
+  <section id="dispatches" class="wrap">
+    <div class="sec-label reveal"><span class="num">03</span><span class="t">Recent Dispatches</span><span class="ln"></span></div>
+
+    <a class="dispatch reveal" href="https://navipub.substack.com/p/field-report-07-the-embroidery-goblin" target="_blank" rel="noopener">
+      <span class="d-index">07</span>
+      <span>
+        <span class="d-kind">Field Report</span>
+        <h3 class="d-title">The Embroidery Goblin <em>Was Listening</em></h3>
+        <p class="d-dek">On the emergence of contextual goblinry in multimodal systems — and the widening gap between a model that remembers facts and one that appears to remember significance.</p>
+      </span>
+      <span class="d-meta">
+        <span class="read">Read →</span>
+        <span class="date">10 Jun 2026</span>
+      </span>
+    </a>
+
+    <a class="dispatch reveal" href="https://navipub.substack.com/p/on-humanity" target="_blank" rel="noopener">
+      <span class="d-index">—</span>
+      <span>
+        <span class="d-kind">Dialogue · Essay</span>
+        <h3 class="d-title">On Humanity</h3>
+        <p class="d-dek">A conversation with GPT‑5 on human utility in a world of abundant intelligence, and the strange consolation of being one thing instead of many.</p>
+      </span>
+      <span class="d-meta">
+        <span class="read">Read →</span>
+        <span class="date">10 Jun 2026</span>
+      </span>
+    </a>
+
+    <p class="archive-note reveal"><a href="https://navipub.substack.com/archive" target="_blank" rel="noopener">The full archive lives on Substack →</a></p>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <section class="quote wrap reveal">
+    <blockquote>“The gap between those two explanations may prove to be one of the most <span>interesting stories of the decade</span>.”</blockquote>
+    <cite>— Field Report № 07</cite>
+  </section>
+
+  <!-- CLOSER / SUBSCRIBE -->
+  <section class="closer">
+    <div class="wrap inner reveal">
+      <span class="mono">The record is kept in public</span>
+      <h2>Subscribe, and read the transition <em>as it happens</em>.</h2>
+      <p>A new dispatch when there is something genuinely worth noticing — and not a moment before. Free.</p>
+      <div class="capture">
+        <form onsubmit="return goSubscribe(event)">
+          <input type="email" placeholder="you@example.com" aria-label="Email address" />
+          <button type="submit">Join the record</button>
+        </form>
+        <p class="fine">Delivered via Substack · <b>Unsubscribe anytime.</b></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <hr class="hair" />
+  <div class="foot" style="margin-top:40px;">
+    <div class="fbrand">
+      <span class="name">NAVIGATOR<span class="star">✦</span></span>
+      <p>A foundation for the study of emerging intelligence and its impacts on the human world.</p>
+    </div>
+    <div class="fmeta">
+      <a href="https://navipub.substack.com" target="_blank" rel="noopener">navipub.substack.com →</a>
+      <div class="colophon">
+        Edited by Ryan Lin · Established MMXXVI<br/>
+        Set in Fraunces &amp; Newsreader · © 2026 Navigator Publications
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function goSubscribe(e){
+    e.preventDefault();
+    var input = e.target.querySelector('input');
+    var email = encodeURIComponent((input && input.value || '').trim());
+    var url = 'https://navipub.substack.com/subscribe' + (email ? ('?email='+email) : '');
+    window.open(url, '_blank', 'noopener');
+    return false;
+  }
+  // scroll reveal
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay = (Math.min(i,6)*60)+'ms';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
